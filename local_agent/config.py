@@ -49,6 +49,20 @@ EMBEDDING_MODEL = os.environ.get(
     "LOCAL_AGENT_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"
 )
 
+# Where sentence-transformers caches the downloaded weights. We keep this
+# inside the repo's data directory so offline operation is self-contained
+# — once the model is pulled, nothing else has to reach the internet.
+EMBEDDING_CACHE_DIR = Path(
+    os.environ.get("LOCAL_AGENT_EMBEDDING_CACHE", DATA_DIR / "models" / "embeddings")
+)
+EMBEDDING_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+# Point HuggingFace at the same folder so every download goes there and
+# every subsequent load reads from disk. We do this via env var so the
+# setting survives a reload. Honour anything the user already set.
+os.environ.setdefault("HF_HOME", str(EMBEDDING_CACHE_DIR))
+os.environ.setdefault("SENTENCE_TRANSFORMERS_HOME", str(EMBEDDING_CACHE_DIR))
+
 
 # App metadata — shown in the dashboard and in the cost/compliance statement.
 APP_NAME = "Harvey Local — Multi-Product AI Sales Agent"

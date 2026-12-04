@@ -7,88 +7,175 @@
   <link rel="stylesheet" href="/static/app.css" />
 </head>
 <body>
-  <header>
-    <h1>Harvey Local</h1>
-    <p class="tagline">Multi-product AI sales agent &middot; zero paid LLM calls &middot; all inference on this machine.</p>
-    <div id="health" class="health">loading&hellip;</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">H</div>
+      <div>
+        <h1>Harvey Local</h1>
+        <p class="tagline">Multi-product AI sales agent &middot; zero paid LLM calls &middot; all inference on this machine.</p>
+      </div>
+    </div>
+    <div class="topbar-status">
+      <span id="pill-ollama" class="pill pill-muted">
+        <span class="dot"></span><span class="pill-label">Ollama</span>
+      </span>
+      <span id="pill-embed" class="pill pill-muted">
+        <span class="dot"></span><span class="pill-label">Embeddings</span>
+      </span>
+      <span id="pill-queue" class="pill pill-muted">
+        <span class="dot"></span><span class="pill-label">Queue</span>
+      </span>
+    </div>
   </header>
 
-  <main>
-    <section id="setup">
-      <h2>1. Configure a company &amp; product</h2>
-      <form id="company-form">
-        <label>Company name<input name="company_name" required placeholder="Northwind Analytics" /></label>
-        <label>Website<input name="website" placeholder="https://&hellip;" /></label>
-        <label>One-line description<input name="description" placeholder="What the company does." /></label>
-        <label>Source text (paste anything local you have)
-          <textarea name="source_text" rows="4" placeholder="About page, blog excerpt, pitch deck notes, etc."></textarea>
-        </label>
-        <label>Product name<input name="product_name" required placeholder="Northwind Pulse" /></label>
-        <label>Product one-liner<input name="product_one_liner" placeholder="Stock-out alerts for retail ops." /></label>
-        <label>Product details<textarea name="product_details" rows="2"></textarea></label>
-        <button type="submit">Create</button>
-      </form>
-      <div id="setup-result" class="output"></div>
-    </section>
-
-    <section id="pipeline" class="grid">
-      <div class="card">
-        <h3>2. Business profile</h3>
-        <button data-action="business_profile">Generate</button>
-        <pre id="out-business"></pre>
+  <main class="layout">
+    <aside class="sidebar">
+      <h2>Workflow</h2>
+      <ol class="steps">
+        <li data-step="1"><span class="num">1</span><a href="#step-setup">Setup</a></li>
+        <li data-step="2"><span class="num">2</span><a href="#step-profile">Business profile</a></li>
+        <li data-step="3"><span class="num">3</span><a href="#step-icp">Product ICP</a></li>
+        <li data-step="4"><span class="num">4</span><a href="#step-prospects">Prospects</a></li>
+        <li data-step="5"><span class="num">5</span><a href="#step-pipeline">Run pipeline</a></li>
+        <li data-step="6"><span class="num">6</span><a href="#step-replies">Classify replies</a></li>
+        <li data-step="7"><span class="num">7</span><a href="#step-logs">Model-call log</a></li>
+      </ol>
+      <div class="sidebar-foot">
+        <strong>Hardware</strong>
+        <div id="hw-summary">detecting…</div>
       </div>
-      <div class="card">
-        <h3>3. Product ICP</h3>
-        <button data-action="product_icp">Generate</button>
-        <pre id="out-icp"></pre>
-      </div>
-      <div class="card">
-        <h3>4. Load sample prospects</h3>
-        <button data-action="load_sample">Load data/sample_prospects.json</button>
-        <pre id="out-sample"></pre>
-      </div>
-    </section>
+    </aside>
 
-    <section id="prospects">
-      <h2>Prospects</h2>
-      <div class="row">
-        <button id="refresh-prospects">Refresh list</button>
-        <button id="run-all">Research + Signals + Problem + Score + Email on top 3</button>
-      </div>
-      <table id="prospects-table">
-        <thead><tr><th>Score</th><th>Band</th><th>Company</th><th>Contact</th><th>Signals</th><th>Actions</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <pre id="prospect-detail"></pre>
-    </section>
+    <section class="content">
 
-    <section id="replies">
-      <h2>Reply classification</h2>
-      <form id="reply-form">
-        <label>Sender email<input name="sender" placeholder="jane@acme.example.com" /></label>
-        <label>Subject<input name="subject" placeholder="Re: our last note" /></label>
-        <label>Body<textarea name="body" rows="4" required></textarea></label>
-        <button type="submit">Add + classify</button>
-      </form>
-      <table id="replies-table">
-        <thead><tr><th>Sender</th><th>Intent</th><th>Sentiment</th><th>Next action</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </section>
+      <article id="step-setup" class="step">
+        <header class="step-head">
+          <span class="step-num">1</span>
+          <h2>Configure a company &amp; product</h2>
+          <span class="step-badge" id="badge-setup">pending</span>
+        </header>
+        <p class="step-help">Harvey Local supports multiple products per company. Fill in anything you already know; the business profile and ICP steps will fill in the rest.</p>
+        <form id="company-form" class="grid-form">
+          <label>Company name<input name="company_name" required placeholder="Northwind Analytics" /></label>
+          <label>Website<input name="website" placeholder="https://&hellip;" /></label>
+          <label class="full">One-line description<input name="description" placeholder="What the company does." /></label>
+          <label class="full">Source text<textarea name="source_text" rows="4" placeholder="Paste anything local you have — about page, blog excerpt, pitch deck notes, etc."></textarea></label>
+          <label>Product name<input name="product_name" required placeholder="Northwind Pulse" /></label>
+          <label>Product one-liner<input name="product_one_liner" placeholder="Stock-out alerts for retail ops." /></label>
+          <label class="full">Product details<textarea name="product_details" rows="2"></textarea></label>
+          <div class="full actions"><button type="submit" class="primary">Create company + product</button></div>
+        </form>
+        <pre id="out-setup" class="output"></pre>
+      </article>
 
-    <section id="logs">
-      <h2>Local model inference log</h2>
-      <button id="refresh-log">Refresh</button>
-      <table id="log-table">
-        <thead><tr><th>Time</th><th>Task</th><th>Model</th><th>Endpoint</th><th>Prompt</th><th>Response</th><th>Duration</th><th>Status</th></tr></thead>
-        <tbody></tbody>
-      </table>
+      <article id="step-profile" class="step">
+        <header class="step-head">
+          <span class="step-num">2</span>
+          <h2>Generate business profile</h2>
+          <span class="step-badge" id="badge-profile">pending</span>
+        </header>
+        <p class="step-help">Uses the local model to summarise who the company is and what it sells into a structured profile.</p>
+        <button class="primary" data-action="business_profile">Generate profile</button>
+        <pre id="out-business" class="output"></pre>
+      </article>
+
+      <article id="step-icp" class="step">
+        <header class="step-head">
+          <span class="step-num">3</span>
+          <h2>Product-specific ICP</h2>
+          <span class="step-badge" id="badge-icp">pending</span>
+        </header>
+        <p class="step-help">Industries, buyer titles, pain points, trigger events and disqualifiers — product by product.</p>
+        <button class="primary" data-action="product_icp">Generate ICP</button>
+        <pre id="out-icp" class="output"></pre>
+      </article>
+
+      <article id="step-prospects" class="step">
+        <header class="step-head">
+          <span class="step-num">4</span>
+          <h2>Prospects</h2>
+          <span class="step-badge" id="badge-prospects">pending</span>
+        </header>
+        <p class="step-help">Load the bundled sample dataset (clearly labelled <code>[SAMPLE DATA]</code> in every row), import your own list, or trigger a public-web enrichment pass.</p>
+        <div class="row">
+          <button class="primary" data-action="load_sample">Load data/sample_prospects.json</button>
+          <button class="secondary" id="refresh-prospects">Refresh list</button>
+          <button class="secondary" id="enrich-live" title="Uses the separate web_research/ module. local_agent never calls this.">Enrich websites (web_research)</button>
+        </div>
+        <pre id="out-sample" class="output"></pre>
+      </article>
+
+      <article id="step-pipeline" class="step">
+        <header class="step-head">
+          <span class="step-num">5</span>
+          <h2>Run the AI pipeline</h2>
+          <span class="step-badge" id="badge-pipeline">pending</span>
+        </header>
+        <p class="step-help">Research, classify signals, draft a problem statement, score, and write a personalised email for each prospect.</p>
+        <div class="row">
+          <button class="primary" id="run-all">Run on top 3 prospects</button>
+          <button class="secondary" id="run-one">Run one at a time (click a row)</button>
+        </div>
+        <div class="table-wrap">
+          <table id="prospects-table">
+            <thead>
+              <tr><th>#</th><th>Score</th><th>Band</th><th>Company</th><th>Contact</th><th>Signals</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <pre id="prospect-detail" class="output"></pre>
+      </article>
+
+      <article id="step-replies" class="step">
+        <header class="step-head">
+          <span class="step-num">6</span>
+          <h2>Classify replies</h2>
+          <span class="step-badge" id="badge-replies">pending</span>
+        </header>
+        <p class="step-help">Paste a reply or load samples from <code>data/sample_replies.json</code> and let the local model tag intent, sentiment and next action.</p>
+        <form id="reply-form" class="grid-form">
+          <label>Sender<input name="sender" placeholder="jane@acme.example.com" /></label>
+          <label>Subject<input name="subject" placeholder="Re: our last note" /></label>
+          <label class="full">Body<textarea name="body" rows="3" required></textarea></label>
+          <div class="full actions">
+            <button type="submit" class="primary">Add + classify</button>
+            <button type="button" class="secondary" id="load-sample-replies">Load sample replies</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table id="replies-table">
+            <thead><tr><th>Sender</th><th>Intent</th><th>Sentiment</th><th>Next action</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article id="step-logs" class="step">
+        <header class="step-head">
+          <span class="step-num">7</span>
+          <h2>Local model-call log</h2>
+          <span class="step-badge badge-live" id="badge-log">live</span>
+        </header>
+        <p class="step-help">Every call to the local model lands here. The <strong>endpoint</strong> column is your proof that no request leaves <code>http://localhost:11434</code>.</p>
+        <div class="row">
+          <button class="secondary" id="refresh-log">Refresh now</button>
+          <label class="inline-toggle"><input type="checkbox" id="auto-refresh" checked /> auto-refresh every 5s</label>
+        </div>
+        <div class="table-wrap">
+          <table id="log-table">
+            <thead><tr><th>Time</th><th>Task</th><th>Model</th><th>Endpoint</th><th>Prompt</th><th>Response</th><th>Duration</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <footer class="foot">
+        File log: <code>data/logs/ollama.log</code> · Database: <code>data/local_agent.db</code> ·
+        <a href="/docs">/docs</a> (OpenAPI).
+      </footer>
     </section>
   </main>
-
-  <footer>
-    <p>Logs are also at <code>data/logs/ollama.log</code>. Every call is routed to <code>http://localhost:11434</code>. No cloud LLM is ever called.</p>
-  </footer>
 
   <script src="/static/app.js"></script>
 </body>

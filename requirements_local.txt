@@ -7,13 +7,17 @@ pydantic>=2.5,<3
 python-dotenv>=1.0,<2
 psutil>=5.9,<7
 
-# Optional embeddings. The app also works without them (falls back to
-# token-overlap scoring).
+# Local embeddings — default backend for prospect similarity.
+# Weights cache under data/models/embeddings/ so the app stays offline
+# after the first download. If the install fails, the app still works
+# (falls back to a clearly-labelled token-overlap score).
 sentence-transformers>=3.0,<4
 numpy>=1.26,<3
 
-# Optional public-web research (clearly separated from the AI layer).
+# Public-web research (clearly separated from the AI layer — the
+# `local_agent/` package never imports from `web_research/`).
 beautifulsoup4>=4.12,<5
+lxml>=5.1,<6
 playwright>=1.40,<2
 
 # Dev

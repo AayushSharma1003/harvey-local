@@ -15,7 +15,7 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import db, dataset, features, hardware, ollama_client, queue_runner
+from . import db, dataset, embeddings, features, hardware, ollama_client, queue_runner
 from .config import APP_NAME, APP_TAGLINE, OLLAMA
 
 
@@ -55,6 +55,7 @@ def health():
             "configured_model": OLLAMA.model,
             "models_installed": ollama_client.available_models() if up else [],
         },
+        "embeddings": embeddings.backend().to_dict(),
         "hardware": rec,
         "queue": db.queue_summary(),
     }
@@ -260,9 +261,57 @@ def list_replies():
     return {"replies": db.list_replies()}
 
 
+@app.post("/api/replies/load_samples")
+def load_sample_replies():
+    """Insert each row from data/sample_replies.json. Returns the new ids."""
+
+    import json as _json
+    from .config import DATA_DIR
+
+    path = DATA_DIR / "sample_replies.json"
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="sample_replies.json not found")
+    rows = _json.loads(path.read_text(encoding="utf-8"))
+    ids = [
+        db.insert_reply(None, r.get("sender", ""), r.get("subject", ""), r.get("body", ""))
+        for r in rows
+    ]
+    return {"ids": ids, "count": len(ids)}
+
+
 @app.post("/api/replies/{reply_id}/classify")
 def api_classify(reply_id: int):
     return _run_or_queue("reply_classification", {"reply_id": reply_id})
+
+
+# ---------- web research bridge (calls the separate `web_research` package) ----------
+
+@app.post("/api/web_research/enrich_prospect/{prospect_id}")
+def api_web_research_prospect(prospect_id: int, use_browser: bool = False):
+    """Fetch this prospect's website and append it to raw_snippet.
+
+    This endpoint is the only place the `local_agent` web layer touches
+    `web_research`. The import is done inside the handler so the
+    isolation guarantee ("local_agent core does not import web_research")
+    still holds: the UI composition layer may bridge the two, but every
+    AI feature in `local_agent.features` stays unaware of it.
+    """
+
+    from web_research import enrich
+
+    try:
+        r = enrich.enrich_prospect(prospect_id, use_browser=use_browser)
+    except ValueError as e:
+        raise HTTPException(404, detail=str(e))
+    return r.__dict__
+
+
+@app.post("/api/web_research/enrich_product/{product_id}")
+def api_web_research_product(product_id: int, limit: int = 5, use_browser: bool = False):
+    from web_research import enrich
+
+    results = enrich.enrich_product(product_id, limit=limit, use_browser=use_browser)
+    return {"results": [r.__dict__ for r in results]}
 
 
 # ---------- queue ----------

@@ -7,32 +7,65 @@ into the local inference path.
 
 from __future__ import annotations
 
+import ast
 import re
 from pathlib import Path
 
 
-FORBIDDEN = re.compile(
-    r"\b("
-    r"openai|anthropic|google\.generativeai|google_generativeai|"
-    r"cohere|mistralai|langchain_openai|langchain_anthropic|"
-    r"vertexai|claude_code|claude_runtime|codex_cli|boto3_bedrock"
-    r")\b",
-    re.IGNORECASE,
-)
+FORBIDDEN_IMPORTS = {
+    "openai",
+    "anthropic",
+    "google.generativeai",
+    "google_generativeai",
+    "cohere",
+    "mistralai",
+    "langchain_openai",
+    "langchain_anthropic",
+    "vertexai",
+    "claude_code",
+    "claude_runtime",
+    "codex_cli",
+    "boto3_bedrock",
+}
+
+
+def _collect_module_imports(source: str) -> set[str]:
+    tree = ast.parse(source)
+    mods: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                mods.add(alias.name.split(".")[0])
+                mods.add(alias.name)
+        if isinstance(node, ast.ImportFrom):
+            if node.module:
+                mods.add(node.module)
+                mods.add(node.module.split(".")[0])
+    return mods
 
 
 def test_local_agent_imports_nothing_cloud():
     pkg = Path(__file__).resolve().parents[1] / "local_agent"
     assert pkg.is_dir()
-    offenders: list[tuple[str, int, str]] = []
+    offenders: list[str] = []
     for py in pkg.rglob("*.py"):
-        for i, line in enumerate(py.read_text(encoding="utf-8").splitlines(), 1):
-            # Only actual import statements count as a violation.
-            stripped = line.strip()
-            if not (stripped.startswith("import ") or stripped.startswith("from ")):
-                continue
-            if FORBIDDEN.search(stripped):
-                offenders.append((str(py.relative_to(pkg.parent)), i, stripped))
+        mods = _collect_module_imports(py.read_text(encoding="utf-8"))
+        bad = mods & FORBIDDEN_IMPORTS
+        if bad:
+            offenders.append(f"{py.relative_to(pkg.parent)}: {sorted(bad)}")
+    assert not offenders, "cloud-LLM imports found: " + str(offenders)
+
+
+def test_web_research_imports_nothing_cloud():
+    """web_research/ is public-web only — it must not import cloud AI SDKs either."""
+
+    pkg = Path(__file__).resolve().parents[1] / "web_research"
+    offenders: list[str] = []
+    for py in pkg.rglob("*.py"):
+        mods = _collect_module_imports(py.read_text(encoding="utf-8"))
+        bad = mods & FORBIDDEN_IMPORTS
+        if bad:
+            offenders.append(f"{py.relative_to(pkg.parent)}: {sorted(bad)}")
     assert not offenders, "cloud-LLM imports found: " + str(offenders)
 
 
