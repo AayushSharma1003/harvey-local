@@ -21,7 +21,22 @@ from .config import APP_NAME, APP_TAGLINE, OLLAMA
 
 log = logging.getLogger("local_agent.app")
 
-app = FastAPI(title=APP_NAME, description=APP_TAGLINE, version="0.1.0")
+# Disable FastAPI's optional telemetry layer: it tries to call into
+# opentelemetry-sdk APIs that aren't guaranteed to be installed in this
+# local-only environment, and we don't need distributed tracing for a
+# single-machine dashboard.
+app = FastAPI(
+    title=APP_NAME,
+    description=APP_TAGLINE,
+    version="0.1.0",
+    telemetry={
+        "tracing": False,
+        "metrics": False,
+        "logs": False,
+        "operation_spans": False,
+        "auto_configure": False,
+    },
+)
 
 
 WEB = Path(__file__).resolve().parent / "web"
