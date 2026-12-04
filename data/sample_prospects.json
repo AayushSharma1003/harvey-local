@@ -1,0 +1,112 @@
+[
+  {
+    "company_name": "Breeze & Basket Grocers",
+    "website": "breezebasket.example.com",
+    "industry": "Retail — Grocery",
+    "size": "120 employees, 18 stores",
+    "country": "IN",
+    "contact_name": "Ritika Menon",
+    "contact_title": "Head of Supply Chain",
+    "contact_email": "ritika@breezebasket.example.com",
+    "raw_snippet": "Breeze & Basket operates 18 neighbourhood grocery stores across Bengaluru and Hyderabad. Their about page says 'we open the shelves at 6am and still see 40% of fresh stock gone by 10am — we are hiring across supply chain and ops'. Careers page lists 3 open roles: Inventory Planner, Retail Ops Lead, Data Analyst (SQL + Looker). The engineering stack hinted on their blog: NetSuite, Looker, Shopify POS. Recent LinkedIn post by the COO says they lost margin on perishables last quarter because of overstock, and they're moving to daily automated replenishment next quarter."
+  },
+  {
+    "company_name": "Oakline Fashion Co.",
+    "website": "oakline.example.com",
+    "industry": "Retail — Apparel",
+    "size": "60 employees, 9 stores",
+    "country": "IN",
+    "contact_name": "Devansh Kapoor",
+    "contact_title": "Operations Director",
+    "contact_email": "devansh@oakline.example.com",
+    "raw_snippet": "Oakline is a 9-store apparel chain. Their site mentions 'weekly drops' and uses SAP B1 plus a custom Google Sheets re-order model. A TechCrunch India article from last month says Oakline raised a seed round to expand to 20 stores. Careers page shows no supply chain roles but an open 'CTO' listing. Instagram reviews include 'I waited three weeks for the Oakline denim to come back in stock'. Their COO was quoted at a NASSCOM event saying 'our shrink number is the thing that keeps me up at night'."
+  },
+  {
+    "company_name": "PureBite Foods",
+    "website": "purebite.example.com",
+    "industry": "FMCG — Packaged Foods",
+    "size": "400 employees",
+    "country": "US",
+    "contact_name": "Marcia Alvarez",
+    "contact_title": "VP, Replenishment",
+    "contact_email": "marcia.alvarez@purebite.example.com",
+    "raw_snippet": "PureBite is a Chicago-based packaged-foods company selling into Target, Kroger and Whole Foods. Their homepage talks about 'farm-to-shelf freshness'. Public filings show they moved from on-premise ERP to Oracle NetSuite 8 months ago and are hiring a Director of Demand Planning. A press release says they're launching a new refrigerated snack line in Q1. Their Glassdoor reviews say 'tech is improving fast but still too many spreadsheets for a company this size'."
+  },
+  {
+    "company_name": "Harbour Tailors Ltd",
+    "website": "harbourtailors.example.com",
+    "industry": "Bespoke Tailoring",
+    "size": "12 employees, 1 shop",
+    "country": "GB",
+    "contact_name": "Owen Fitzgerald",
+    "contact_title": "Owner",
+    "contact_email": "owen@harbourtailors.example.com",
+    "raw_snippet": "Small bespoke tailor in Dublin with one physical shop. Instagram-first, no e-commerce. Website hasn't been updated since 2022. No hiring, no supply chain complexity, no retail analytics stack. Great family business, but not a stocking-risk problem."
+  },
+  {
+    "company_name": "Sierra Mart Group",
+    "website": "sierramart.example.com",
+    "industry": "Retail — Multi-category",
+    "size": "2200 employees, 54 stores",
+    "country": "MX",
+    "contact_name": "Lorenzo Varela",
+    "contact_title": "Director de Operaciones",
+    "contact_email": "lvarela@sierramart.example.com",
+    "raw_snippet": "Sierra Mart is a mid-market Mexican retailer, 54 stores across 7 states. Their press room mentions a $14m Series B closed 4 months ago. Careers page lists 11 open roles, including Head of Analytics and Inventory Planner (Oaxaca and Monterrey). Their investor deck leaked on social lists 'shrink reduction and fresh waste' as the top operational goal for 2027. Current tech: SAP S/4HANA, Microsoft Fabric. CTO was interviewed by Expansion magazine talking about replacing their weekly stock report with real-time anomaly alerts."
+  },
+  {
+    "company_name": "Nimbus Logistics Ltd",
+    "website": "nimbus.example.com",
+    "industry": "3PL / Warehousing",
+    "size": "800 employees, 14 DCs",
+    "country": "IN",
+    "contact_name": "Priya Chandra",
+    "contact_title": "SVP, Operations",
+    "contact_email": "priya.chandra@nimbus.example.com",
+    "raw_snippet": "Nimbus runs 14 distribution centres for FMCG clients. Hiring a VP of Data and three Business Analysts. Their marketing page says 'we take over your inventory planning end-to-end'. Tech stack hinted on the careers page: Snowflake, dbt, Power BI, SAP IBP. The CFO posted on LinkedIn two weeks ago asking for an 'early-warning system for stock-outs — our current tools catch issues the day after'."
+  },
+  {
+    "company_name": "Kibo Educational Society",
+    "website": "kibo.example.org",
+    "industry": "Non-profit — Education",
+    "size": "40 employees",
+    "country": "IN",
+    "contact_name": "Asha Devi",
+    "contact_title": "Programme Director",
+    "contact_email": "asha@kibo.example.org",
+    "raw_snippet": "Non-profit that runs after-school STEM programs. No retail operations, no supply chain, no commerce. Lovely mission but completely off-ICP."
+  },
+  {
+    "company_name": "Greenway Supermarkets",
+    "website": "greenway.example.com",
+    "industry": "Retail — Grocery",
+    "size": "800 employees, 42 stores",
+    "country": "AU",
+    "contact_name": "Harper Wilson",
+    "contact_title": "Chief Operating Officer",
+    "contact_email": "harper@greenway.example.com",
+    "raw_snippet": "Greenway is a 42-store supermarket chain in NSW and QLD. They publish a 'Fresh First' pledge: 'perishables leave our shelves within 36 hours or they don't come in'. Careers: Senior Replenishment Manager, Head of Loss Prevention, Lead Data Engineer. Their tech blog mentions migrating from on-prem SQL Server to Snowflake. Their Head of Innovation tweeted 'spent this quarter integrating ERP to POS so we can see shrink by SKU by hour'. Press coverage says they're piloting electronic shelf labels."
+  },
+  {
+    "company_name": "Vela Industrials",
+    "website": "vela-industrials.example.com",
+    "industry": "Manufacturing — Industrial Pumps",
+    "size": "1500 employees",
+    "country": "DE",
+    "contact_name": "Klaus Hoffmann",
+    "contact_title": "Head of Procurement",
+    "contact_email": "khoffmann@vela-industrials.example.com",
+    "raw_snippet": "Vela makes industrial pumps for the oil and gas sector. B2B only, no retail, no store footprint. Occasionally mentioned as 'robust supply chain capability' but nothing retail-specific. Likely disqualify: industrial pumps do not match retail ops product. Included to test the ICP disqualifier branch."
+  },
+  {
+    "company_name": "Maple & Basil Café Group",
+    "website": "mapleandbasil.example.com",
+    "industry": "Food Service — Cafés",
+    "size": "250 employees, 22 locations",
+    "country": "CA",
+    "contact_name": "Jamie Beaumont",
+    "contact_title": "Director of Operations",
+    "contact_email": "jamie@mapleandbasil.example.com",
+    "raw_snippet": "22-location coffee + fresh salads chain in Ontario. Their blog describes a 'ingredients waste reduction push' launched this year. Careers: Supply Chain Analyst, Store Ops Partner. They use Toast POS, Shopify for merch, and recently wrote a case study about replacing manual inventory counts with a daily sync. CFO's LinkedIn update: 'we just closed a $4M Series A to open 10 new cafés across Quebec in 2027'."
+  }
+]

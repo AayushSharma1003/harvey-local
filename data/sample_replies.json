@@ -1,0 +1,37 @@
+[
+  {
+    "sender": "ritika@breezebasket.example.com",
+    "subject": "Re: stock-out alerts",
+    "body": "Hi Sam — thanks for the note. We're actually looking at exactly this problem right now. Can we set up a 20-minute call next Wednesday? Mornings work best."
+  },
+  {
+    "sender": "devansh@oakline.example.com",
+    "subject": "Re: Oakline + Pulse",
+    "body": "Not the right time — we just raised and the first thing on the list is opening new stores, not more software. Please circle back in Q2."
+  },
+  {
+    "sender": "marcia.alvarez@purebite.example.com",
+    "subject": "Re: refrigerated launch risk",
+    "body": "Interesting. Can you share pricing and which other packaged-foods companies in the US you work with? I want to see case studies before we talk."
+  },
+  {
+    "sender": "priya.chandra@nimbus.example.com",
+    "subject": "Re: early-warning for stock-outs",
+    "body": "We already use a commercial solution for this. Thanks for reaching out — please take me off your list."
+  },
+  {
+    "sender": "harper@greenway.example.com",
+    "subject": "Re: Fresh First + alerts",
+    "body": "Harper is on annual leave until 15 Dec. I'll flag this when she's back."
+  },
+  {
+    "sender": "lvarela@sierramart.example.com",
+    "subject": "Re: shrink reduction",
+    "body": "Me interesa. Prefiero una llamada en español. ¿Podemos agendar algo la próxima semana?"
+  },
+  {
+    "sender": "khoffmann@vela-industrials.example.com",
+    "subject": "Re: cold outreach",
+    "body": "We make industrial pumps. We don't have 'stores'. You should look at retail — I think you may have mistaken us."
+  }
+]

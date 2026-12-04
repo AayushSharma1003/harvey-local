@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Harvey Local — Multi-Product AI Sales Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <header>
+    <h1>Harvey Local</h1>
+    <p class="tagline">Multi-product AI sales agent &middot; zero paid LLM calls &middot; all inference on this machine.</p>
+    <div id="health" class="health">loading&hellip;</div>
+  </header>
+
+  <main>
+    <section id="setup">
+      <h2>1. Configure a company &amp; product</h2>
+      <form id="company-form">
+        <label>Company name<input name="company_name" required placeholder="Northwind Analytics" /></label>
+        <label>Website<input name="website" placeholder="https://&hellip;" /></label>
+        <label>One-line description<input name="description" placeholder="What the company does." /></label>
+        <label>Source text (paste anything local you have)
+          <textarea name="source_text" rows="4" placeholder="About page, blog excerpt, pitch deck notes, etc."></textarea>
+        </label>
+        <label>Product name<input name="product_name" required placeholder="Northwind Pulse" /></label>
+        <label>Product one-liner<input name="product_one_liner" placeholder="Stock-out alerts for retail ops." /></label>
+        <label>Product details<textarea name="product_details" rows="2"></textarea></label>
+        <button type="submit">Create</button>
+      </form>
+      <div id="setup-result" class="output"></div>
+    </section>
+
+    <section id="pipeline" class="grid">
+      <div class="card">
+        <h3>2. Business profile</h3>
+        <button data-action="business_profile">Generate</button>
+        <pre id="out-business"></pre>
+      </div>
+      <div class="card">
+        <h3>3. Product ICP</h3>
+        <button data-action="product_icp">Generate</button>
+        <pre id="out-icp"></pre>
+      </div>
+      <div class="card">
+        <h3>4. Load sample prospects</h3>
+        <button data-action="load_sample">Load data/sample_prospects.json</button>
+        <pre id="out-sample"></pre>
+      </div>
+    </section>
+
+    <section id="prospects">
+      <h2>Prospects</h2>
+      <div class="row">
+        <button id="refresh-prospects">Refresh list</button>
+        <button id="run-all">Research + Signals + Problem + Score + Email on top 3</button>
+      </div>
+      <table id="prospects-table">
+        <thead><tr><th>Score</th><th>Band</th><th>Company</th><th>Contact</th><th>Signals</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <pre id="prospect-detail"></pre>
+    </section>
+
+    <section id="replies">
+      <h2>Reply classification</h2>
+      <form id="reply-form">
+        <label>Sender email<input name="sender" placeholder="jane@acme.example.com" /></label>
+        <label>Subject<input name="subject" placeholder="Re: our last note" /></label>
+        <label>Body<textarea name="body" rows="4" required></textarea></label>
+        <button type="submit">Add + classify</button>
+      </form>
+      <table id="replies-table">
+        <thead><tr><th>Sender</th><th>Intent</th><th>Sentiment</th><th>Next action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <section id="logs">
+      <h2>Local model inference log</h2>
+      <button id="refresh-log">Refresh</button>
+      <table id="log-table">
+        <thead><tr><th>Time</th><th>Task</th><th>Model</th><th>Endpoint</th><th>Prompt</th><th>Response</th><th>Duration</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>Logs are also at <code>data/logs/ollama.log</code>. Every call is routed to <code>http://localhost:11434</code>. No cloud LLM is ever called.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

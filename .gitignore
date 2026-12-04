@@ -2,9 +2,13 @@
 .env
 *.env
 
-# Data
-data/
+# Data — ignore runtime files but keep the sample fixtures and READMEs.
+data/*
+!data/sample_prospects.json
+!data/sample_replies.json
+!data/README.md
 *.db
+.venv_local/
 
 # Python
 __pycache__/
