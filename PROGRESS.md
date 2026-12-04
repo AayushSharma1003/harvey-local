@@ -28,6 +28,13 @@
 - [x] Tests under `tests_local/` cover the DB, hardware detection,
       offline-Ollama behaviour and an end-to-end pipeline against a
       stubbed LLM.
+- [x] Static import guard (`tests_local/test_no_cloud_imports.py`)
+      fails the build if anyone reintroduces an `openai` / `anthropic` /
+      `gemini` / Claude-Code import into `local_agent/`.
+- [x] Live smoke test (`scripts/smoke_local.py`) hits real Ollama and
+      runs every workflow end to end. Verified against qwen3:8b on the
+      dev machine: nine structured JSON outputs, no network calls
+      outside `http://localhost:11434`.
 - [x] Docs: `ARCHITECTURE.md`, `LICENSES.md`, `COST_AND_DEPENDENCIES.md`,
       `KNOWN_LIMITATIONS.md`, `OFFLINE_TEST.md`.
 
