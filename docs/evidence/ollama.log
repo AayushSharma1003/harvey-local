@@ -1,0 +1,8 @@
+2026-12-06 00:57:16,058 INFO task=business_profile model=qwen3:8b dur=15342ms prompt=705 resp=1110
+2026-12-06 00:57:22,965 INFO task=product_icp model=qwen3:8b dur=6898ms prompt=1758 resp=1034
+2026-12-06 00:57:29,290 INFO task=prospect_research model=qwen3:8b dur=6290ms prompt=1987 resp=913
+2026-12-06 00:57:34,175 INFO task=buying_signals model=qwen3:8b dur=4876ms prompt=1242 resp=413
+2026-12-06 00:57:39,781 INFO task=problem_statement model=qwen3:8b dur=5596ms prompt=3005 resp=732
+2026-12-06 00:57:44,525 INFO task=prospect_score model=qwen3:8b dur=4737ms prompt=2649 resp=496
+2026-12-06 00:57:49,400 INFO task=email_draft model=qwen3:8b dur=4865ms prompt=2228 resp=494
+2026-12-06 00:57:52,541 INFO task=reply_classification model=qwen3:8b dur=3125ms prompt=635 resp=153

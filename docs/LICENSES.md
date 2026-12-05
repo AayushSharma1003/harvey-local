@@ -49,8 +49,10 @@ See the model card on huggingface.co/Qwen for the canonical text.
 - No `openai`, `anthropic`, `google-generativeai`, `cohere`, `mistralai`,
   `langchain-openai`, or similar cloud-LLM client.
 - No `claude-code-sdk`, `codex`, or any Claude Code / Codex binary
-  dependency — `scripts/disable_legacy_cloud.py` renames the legacy
-  entry points so they can't accidentally run.
+  dependency — the upstream entry points live under
+  [`legacy/`](../legacy/) and are not installed by pip (see
+  [`legacy/README.md`](../legacy/README.md) and
+  [`legacy/disable_legacy_cloud.py`](../legacy/disable_legacy_cloud.py)).
 - No paid prospecting or enrichment API SDK.
 
 The next section (`COST_AND_DEPENDENCIES.md`) demonstrates that every

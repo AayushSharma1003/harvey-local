@@ -104,8 +104,10 @@ the template.
 
 ## Legacy code
 
-The upstream Harvey code in `sellbird/` and `harvey/` depends on Claude
-Code / Codex and is not imported by `local_agent/`. Running
-`python scripts/disable_legacy_cloud.py` replaces its CLI entry points
-with a refusal that points at `python -m local_agent`. The original code
-stays on disk so licence audits can still read it.
+The upstream Harvey code has been quarantined in [`legacy/`](legacy/).
+`pyproject.toml` now ships only `local_agent/` and `web_research/`; the
+upstream `sellbird` / `harvey` console scripts are not installed by
+pip. The upstream CLAUDE.md, README, docs, Dockerfile, prompts and
+tests are preserved there (see [`legacy/README.md`](legacy/README.md))
+only for licence audit and prior-art reference. Nothing in the shipped
+build imports from `legacy/`.

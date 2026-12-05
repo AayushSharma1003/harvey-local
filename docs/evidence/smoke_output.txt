@@ -1,0 +1,21 @@
+[ollama] task=business_profile model=qwen3:8b dur=15342ms prompt=705 resp=1110
+[ollama] task=product_icp model=qwen3:8b dur=6898ms prompt=1758 resp=1034
+[ollama] task=prospect_research model=qwen3:8b dur=6290ms prompt=1987 resp=913
+[ollama] task=buying_signals model=qwen3:8b dur=4876ms prompt=1242 resp=413
+[ollama] task=problem_statement model=qwen3:8b dur=5596ms prompt=3005 resp=732
+[ollama] task=prospect_score model=qwen3:8b dur=4737ms prompt=2649 resp=496
+[ollama] task=email_draft model=qwen3:8b dur=4865ms prompt=2228 resp=494
+[ollama] task=reply_classification model=qwen3:8b dur=3125ms prompt=635 resp=153
+[32m[ok][0m company_id=1 product_id=1
+[32m[ok][0m business_profile keys: ['one_liner', 'value_proposition', 'key_capabilities', 'target_segments', 'differentiators', 'tone_of_voice']
+[32m[ok][0m icp industries: ['Retail', 'E-commerce', 'Consumer Goods', 'Fashion', 'Electronics']
+[32m[ok][0m loaded 10 sample prospects
+[32m[ok][0m research summary: A 22-location coffee and salad chain in Ontario is focusing on reducing ingredie
+[32m[ok][0m signals: warming with 2 items
+[32m[ok][0m problem: The coffee and salad chain is expanding to 10 new cafés in Quebec by 2027 but lacks real-time invent
+[32m[ok][0m score: 85 band=A
+[32m[ok][0m email subject: Support Your Quebec Expansion
+[32m[ok][0m reply intent: asked_for_info
+
+All nine workflows completed via local Ollama.
+Log: data/logs/ollama.log, llm_calls table in data/local_agent.db

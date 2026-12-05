@@ -32,30 +32,63 @@ Local. Anything marked "simulated" is clearly labelled in the UI too.
 
 ## Partially implemented
 
-- **Public-web research (Scrapy / BeautifulSoup / Playwright).** The
-  dependencies are listed in `requirements_local.txt`, but the
-  `local_agent/` core does not run a live crawler. A real crawl was
-  explicitly out of scope: the assignment requires that prospect
-  research works from **previously downloaded data**, which it does.
+- **Public-web research.** Implemented in a separate top-level package,
+  [`web_research/`](../web_research/), with its own CLI
+  (`python -m web_research fetch|render|enrich-*`) and a bridge
+  endpoint at `/api/web_research/enrich_*`. See **Research toolkit
+  choice** below for why we use httpx + BeautifulSoup + Playwright
+  rather than Scrapy. The `local_agent/` AI core never imports from
+  this module (enforced by a test). The assignment's offline
+  acceptance test does not exercise live web research — every required
+  workflow runs over the pre-downloaded `data/sample_prospects.json`.
 
-- **Embeddings.** We default to `sentence-transformers/all-MiniLM-L6-v2`
-  for ranking the local prospect dataset by relevance to a query.
-  If the user hasn't installed `sentence-transformers` (or torch isn't
-  available) we transparently fall back to a token-overlap score. The
-  fallback is not an LLM and does not call anything external.
+- **Embeddings.** Default backend is
+  `sentence-transformers/all-MiniLM-L6-v2` (Apache 2.0, dim 384); the
+  weights live under `data/models/embeddings/` and are pulled once by
+  the setup scripts. If the install is missing we transparently fall
+  back to a **clearly labelled** token-overlap score — the
+  dashboard's Embeddings pill turns amber and `embeddings.backend()`
+  reports `overlap`. The fallback is not an LLM and does not call
+  anything external.
 
 - **GPU detection.** We detect NVIDIA GPUs via `nvidia-smi`. AMD / Apple
   Silicon detection is not implemented — the app still works on those
   machines but the recommendation defaults to CPU-only.
 
+## Research toolkit choice
+
+The assignment lists Scrapy, BeautifulSoup and Playwright as permitted
+tools for public-web research. Harvey Local uses **httpx +
+BeautifulSoup + Playwright** instead of Scrapy, with the same functional
+coverage:
+
+- `httpx` replaces Scrapy's download layer. It is the exact same HTTP
+  client the local Ollama path already uses, so we don't pull in a
+  second network stack. Robots.txt is honoured via
+  `urllib.robotparser`.
+- `BeautifulSoup` (plus `lxml`) parses HTML the way a Scrapy spider
+  would have.
+- `Playwright` covers JavaScript-rendered pages — the one thing
+  Scrapy on its own cannot do.
+
+A Scrapy spider is the right tool for crawling at scale across many
+domains with a single configuration. For this assignment, enrichment
+is per-prospect (a few named URLs), fits naturally into a one-shot
+fetch call, and keeps the dependency tree slimmer. If future work
+needs breadth-first crawling or politeness queues across sites,
+swapping in Scrapy is a localised change inside `web_research/`;
+nothing in `local_agent/` would move.
+
 ## Legacy Sellbird surface
 
-The forked upstream package (`sellbird/`) depends on Claude Code and
-Codex and remains in the tree only for reference and licensing. We do
-not import it from `local_agent/` and its CLI is disabled by
-`scripts/disable_legacy_cloud.py`. The legacy test suite under `tests/`
-is not run as part of the local-agent checks (it has other
-dependencies, e.g. `aiosqlite`, `pytest_asyncio`).
+The upstream Harvey / Sellbird code is quarantined under
+[`legacy/`](../legacy/) — `pyproject.toml` installs only `local_agent/`
+and `web_research/`, so the upstream `sellbird` / `harvey` console
+scripts are not reachable after `pip install`. The legacy test suite
+(moved to `legacy/tests/`) is not run as part of the local-agent
+checks — it has other dependencies (e.g. `aiosqlite`, `pytest-asyncio`,
+`pyyaml`) and expects a Claude Code stand-in that no longer exists
+here. See [`legacy/README.md`](../legacy/README.md).
 
 ## Offline behaviour
 

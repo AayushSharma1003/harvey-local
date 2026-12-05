@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.10, pytest-9.2.0, pluggy-1.7.0 -- D:\Projects\EDXSO\Ass_2\harvey\.venv_local\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Projects\EDXSO\Ass_2\harvey
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 18 items
+
+tests_local/test_embeddings.py::test_backend_reports_a_known_shape PASSED [  5%]
+tests_local/test_embeddings.py::test_rank_orders_by_relevance PASSED     [ 11%]
+tests_local/test_embeddings.py::test_overlap_fallback_is_deterministic PASSED [ 16%]
+tests_local/test_features_mocked.py::test_full_pipeline PASSED           [ 22%]
+tests_local/test_hardware.py::test_detect_returns_sensible_fields PASSED [ 27%]
+tests_local/test_hardware.py::test_recommend_buckets PASSED              [ 33%]
+tests_local/test_local_agent_db.py::test_schema_roundtrip PASSED         [ 38%]
+tests_local/test_local_agent_db.py::test_llm_log_and_queue PASSED        [ 44%]
+tests_local/test_no_cloud_imports.py::test_local_agent_imports_nothing_cloud PASSED [ 50%]
+tests_local/test_no_cloud_imports.py::test_web_research_imports_nothing_cloud PASSED [ 55%]
+tests_local/test_no_cloud_imports.py::test_prompts_do_not_name_a_cloud_model PASSED [ 61%]
+tests_local/test_ollama_offline.py::test_ping_bad_host PASSED            [ 66%]
+tests_local/test_ollama_offline.py::test_generate_raises_on_unreachable PASSED [ 72%]
+tests_local/test_ollama_offline.py::test_strip_think_tags PASSED         [ 77%]
+tests_local/test_web_research_isolation.py::test_ai_core_does_not_import_web_research PASSED [ 83%]
+tests_local/test_web_research_isolation.py::test_app_bridge_imports_only_inside_handlers PASSED [ 88%]
+tests_local/test_web_research_isolation.py::test_web_research_extract_runs_on_a_fixture PASSED [ 94%]
+tests_local/test_web_research_isolation.py::test_web_research_fetcher_normalises_url PASSED [100%]
+
+============================= 18 passed in 52.55s =============================
